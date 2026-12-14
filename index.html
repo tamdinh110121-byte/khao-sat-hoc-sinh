@@ -102,7 +102,6 @@
     }
 
     input[type="text"],
-    input[type="url"],
     textarea {
       width: 100%;
       padding: 10px 12px;
@@ -114,7 +113,6 @@
     }
 
     input[type="text"]:focus,
-    input[type="url"]:focus,
     textarea:focus {
       outline: none;
       border-color: var(--primary);
@@ -276,7 +274,7 @@
     button {
       border: none;
       border-radius: 8px;
-      padding: 12px 22px;
+      padding: 12px 24px;
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
@@ -315,13 +313,6 @@
       background: #0d9488;
     }
 
-    .btn-config {
-      background: #475569;
-      color: #fff;
-      font-size: 13.5px;
-      padding: 9px 16px;
-    }
-
     .hidden {
       display: none;
     }
@@ -346,27 +337,6 @@
       font-size: 14px;
     }
 
-    .gv-panel {
-      margin-top: 26px;
-      padding: 16px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 14px;
-    }
-
-    .gv-panel-row {
-      display: flex;
-      gap: 10px;
-      margin-top: 8px;
-      flex-wrap: wrap;
-    }
-
-    .gv-panel-row input {
-      flex: 1;
-      min-width: 240px;
-    }
-
     @media (max-width: 640px) {
       .container {
         padding: 18px 14px;
@@ -387,12 +357,11 @@
       <h1>PHIẾU KHẢO SÁT HỌC SINH LỚP 10</h1>
       <div class="subtitle">Tự học môn Ngữ văn và sử dụng thông tin số</div>
       <div class="intro-note">
-        Phiếu không tính điểm. Em hãy điền đầy đủ thông tin họ tên, lớp và trả lời theo trải nghiệm thực tế, không cần chọn mức cao hơn ở thời điểm hiện nay. Mỗi em chỉ hoàn thành một phiếu.
+        Phiếu không tính điểm. Em hãy điền đầy đủ họ tên, lớp và trả lời theo trải nghiệm thực tế, không cần chọn mức cao hơn ở thời điểm hiện nay. Mỗi em chỉ hoàn thành một phiếu.
       </div>
     </div>
 
     <form id="surveyForm" novalidate>
-      <!-- Thông tin học sinh -->
       <div class="student-info">
         <div class="form-group">
           <label for="hoTen">Họ và tên học sinh <span class="required">*</span></label>
@@ -404,7 +373,6 @@
         </div>
       </div>
 
-      <!-- Câu hỏi sàng lọc -->
       <div class="gate-box">
         <div class="gate-title">Em đã sử dụng tập hướng dẫn tự học Ngữ văn 10 chưa? <span class="required">*</span></div>
         <div class="radio-inline-group">
@@ -417,9 +385,7 @@
         </div>
       </div>
 
-      <!-- Nội dung chính A, B, C, D -->
       <div id="mainSections">
-        <!-- PHẦN A -->
         <div class="section">
           <div class="section-title">A. TỰ ĐÁNH GIÁ KHẢ NĂNG TRƯỚC VÀ SAU KHI ÁP DỤNG</div>
           <div class="section-desc">
@@ -451,7 +417,6 @@
           </div>
         </div>
 
-        <!-- PHẦN B -->
         <div class="section">
           <div class="section-title">B. NHỮNG KHÓ KHĂN KHI TỰ HỌC MÔN NGỮ VĂN</div>
           <div class="section-desc">
@@ -472,7 +437,6 @@
           </div>
         </div>
 
-        <!-- PHẦN C -->
         <div class="section">
           <div class="section-title">C. Ý KIẾN VỀ TẬP HƯỚNG DẪN TỰ HỌC</div>
           <div class="scale-legend">
@@ -496,7 +460,6 @@
           </div>
         </div>
 
-        <!-- PHẦN D -->
         <div class="section">
           <div class="section-title">D. Ý KIẾN BỔ SUNG (không bắt buộc)</div>
           <div class="question-block">
@@ -523,34 +486,12 @@
       <h3 style="margin-top: 0;">Cảm ơn em đã chia sẻ ý kiến!</h3>
       <p id="resultSummary"></p>
     </div>
-
-    <!-- Khu vực dành cho GV cấu hình link Google Sheets -->
-    <div style="text-align: center; margin-top: 22px;">
-      <button type="button" class="btn-config" id="toggleGvPanel">Cài đặt nhận kết quả Google Sheets (Dành cho GV)</button>
-    </div>
-    <div id="gvPanel" class="gv-panel hidden">
-      <strong>Liên kết Google Apps Script Web App (đuôi /exec):</strong>
-      <div style="font-size: 13px; color: var(--muted); margin-top: 4px;">
-        Để kết quả từ mọi học sinh tự động đổ về Google Sheets, cô có thể dán link <code>.../exec</code> vào biến <code>DEFAULT_SCRIPT_URL</code> trong file <code>index.html</code> trên GitHub, hoặc dán thử vào ô dưới đây để kiểm tra ngay trên máy này.
-      </div>
-      <div class="gv-panel-row">
-        <input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
-        <button type="button" class="btn-submit" id="saveScriptUrlBtn" style="padding: 9px 18px;">Lưu link</button>
-      </div>
-      <div id="scriptStatus" style="margin-top: 8px; font-weight: 600; color: var(--accent);"></div>
-    </div>
   </div>
 
   <script>
-    // CÔ DÁN LINK GOOGLE APPS SCRIPT (/exec) VÀO GIỮA HAI DẤU NGOẶC KÉP BÊN DƯỚI ĐỂ TỰ ĐỘNG GỬI VỀ GOOGLE SHEETS CHO MỌI HỌC SINH:
-    const DEFAULT_SCRIPT_URL = "";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzy6CHf8gfrr3RnNLSvFnY86IvMKAjA1FsmQyGSOedXFaJoGs-KgljBW0SdqIrpF-nbYA/exec";
 
-    const SCRIPT_URL_KEY = "khao_sat_nv10_script_url";
     const STORAGE_KEY = "khao_sat_ngu_van_10_responses";
-
-    function getScriptUrl() {
-      return DEFAULT_SCRIPT_URL.trim() || (localStorage.getItem(SCRIPT_URL_KEY) || "").trim();
-    }
 
     const sectionAData = [
       { group: "I. Năng lực tự học" },
@@ -593,7 +534,6 @@
 
     const levels = ["1", "2", "3", "4", "K"];
 
-    // Render bảng A
     const tableABody = document.getElementById("tableABody");
     sectionAData.forEach(item => {
       if (item.group) {
@@ -614,7 +554,6 @@
       }
     });
 
-    // Render bảng B
     const tableBBody = document.getElementById("tableBBody");
     sectionBData.forEach(item => {
       const tr = document.createElement("tr");
@@ -627,7 +566,6 @@
       tableBBody.appendChild(tr);
     });
 
-    // Render bảng C
     const tableCBody = document.getElementById("tableCBody");
     sectionCData.forEach(item => {
       const tr = document.createElement("tr");
@@ -638,7 +576,6 @@
       tableCBody.appendChild(tr);
     });
 
-    // Câu hỏi sàng lọc
     const mainSections = document.getElementById("mainSections");
     document.querySelectorAll('input[name="mucDoSuDung"]').forEach(radio => {
       radio.addEventListener("change", () => {
@@ -650,7 +587,6 @@
       });
     });
 
-    // Ràng buộc phần B
     tableBBody.addEventListener("change", function(e) {
       const cb = e.target;
       if (cb.type !== "checkbox") return;
@@ -773,38 +709,32 @@
 
       const data = collectFormData();
 
-      // Lưu dự phòng trên trình duyệt
       const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
       existing.push(data);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
 
-      const scriptUrl = getScriptUrl();
-      if (scriptUrl) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Đang gửi dữ liệu...";
-        try {
-          await fetch(scriptUrl, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(data)
-          });
-          resultSummary.textContent = `Phiếu khảo sát của em ${data.HoTen} (Lớp ${data.Lop}) đã được gửi thành công về hệ thống của giáo viên!`;
-        } catch (err) {
-          resultSummary.textContent = `Đã lưu phiếu của em ${data.HoTen} (Lớp ${data.Lop}) trên thiết bị. (Lỗi kết nối mạng khi gửi về Google Sheets).`;
-        } finally {
-          submitBtn.disabled = false;
-          submitBtn.textContent = "Gửi phiếu khảo sát";
-        }
-      } else {
-        resultSummary.textContent = `Đã ghi nhận phiếu khảo sát của em ${data.HoTen} (Lớp ${data.Lop}) trên thiết bị này (Tổng: ${existing.length} phiếu). Lưu ý: Chưa gắn link Google Sheets nên dữ liệu đang lưu cục bộ.`;
+      const url = SCRIPT_URL.trim();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Đang gửi dữ liệu...";
+      try {
+        await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(data)
+        });
+        resultSummary.textContent = `Phiếu khảo sát của em ${data.HoTen} (Lớp ${data.Lop}) đã được gửi thành công về bảng tổng hợp của giáo viên!`;
+      } catch (err) {
+        resultSummary.textContent = `Đã lưu phiếu của em ${data.HoTen} (Lớp ${data.Lop}) trên thiết bị. (Không thể kết nối mạng để gửi về Google Sheets).`;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Gửi phiếu khảo sát";
       }
 
       resultBox.classList.remove("hidden");
       resultBox.scrollIntoView({ behavior: "smooth" });
     });
 
-    // Xuất CSV
     document.getElementById("exportCsvBtn").addEventListener("click", function() {
       const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
       if (existing.length === 0) {
@@ -840,23 +770,6 @@
       mainSections.classList.remove("hidden");
       errorBox.classList.add("hidden");
       resultBox.classList.add("hidden");
-    });
-
-    // Bảng cài đặt GV
-    const gvPanel = document.getElementById("gvPanel");
-    const scriptUrlInput = document.getElementById("scriptUrlInput");
-    const scriptStatus = document.getElementById("scriptStatus");
-
-    document.getElementById("toggleGvPanel").addEventListener("click", () => {
-      gvPanel.classList.toggle("hidden");
-      scriptUrlInput.value = getScriptUrl();
-      scriptStatus.textContent = getScriptUrl() ? "Trạng thái: Đã có link kết nối Google Sheets." : "Trạng thái: Chưa cấu hình link Google Sheets.";
-    });
-
-    document.getElementById("saveScriptUrlBtn").addEventListener("click", () => {
-      const val = scriptUrlInput.value.trim();
-      localStorage.setItem(SCRIPT_URL_KEY, val);
-      scriptStatus.textContent = val ? "Đã lưu link Google Sheets trên trình duyệt này!" : "Đã xóa link cấu hình.";
     });
   </script>
 </body>
