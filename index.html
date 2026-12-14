@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phiếu Khảo Sát Học Sinh Lớp 10 - Ngữ Văn</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --border: #cbd5e1;
+      --text: #1e293b;
+      --muted: #475569;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --danger: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px 12px 60px;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+      padding: 28px 32px;
+      border-top: 6px solid var(--primary);
+    }
+
+    .header {
+      text-align: center;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+
+    .school-name {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--primary);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 6px 0;
+      font-size: 24px;
+      color: #0f172a;
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .intro-note {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      text-align: left;
+      color: #1e3a8a;
+    }
+
+    .student-info {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 16px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 22px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .required {
+      color: var(--danger);
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 15px;
+      font-family: inherit;
+      background: #fff;
+    }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.12);
+    }
+
+    .gate-box {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+    }
+
+    .gate-title {
+      font-weight: 700;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    .radio-inline-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 8px;
+    }
+
+    .radio-inline-group label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .gate-hint {
+      font-size: 13.5px;
+      color: #92400e;
+      font-style: italic;
+    }
+
+    .section {
+      margin-top: 28px;
+    }
+
+    .section-title {
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .section-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .scale-legend {
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      margin-bottom: 14px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 6px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    th {
+      background: #e2e8f0;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    td.content-col, th.content-col {
+      text-align: left;
+      padding: 9px 12px;
+    }
+
+    td.code-col {
+      font-weight: 700;
+      width: 48px;
+      background: #f8fafc;
+    }
+
+    tr.group-row td {
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 12px;
+    }
+
+    .before-col {
+      background-color: #fafafa;
+    }
+
+    .now-col {
+      background-color: #f0fdf4;
+    }
+
+    input[type="radio"],
+    input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      cursor: pointer;
+      accent-color: var(--primary);
+    }
+
+    .footnote {
+      margin-top: 8px;
+      font-size: 13.5px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .question-block {
+      margin-bottom: 16px;
+    }
+
+    .question-block label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 14.5px;
+    }
+
+    .actions {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-submit {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-submit:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-reset {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .btn-reset:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-export {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-export:hover {
+      background: #0d9488;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .result-box {
+      margin-top: 24px;
+      padding: 20px;
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      border-radius: 8px;
+      color: #065f46;
+      text-align: center;
+    }
+
+    .error-banner {
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-top: 16px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 18px 14px;
+      }
+      .student-info {
+        grid-template-columns: 1fr;
+      }
+      h1 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="school-name">TRƯỜNG THPT NGUYỄN TRUNG TRỰC 2</div>
+      <h1>PHIẾU KHẢO SÁT HỌC SINH LỚP 10</h1>
+      <div class="subtitle">Tự học môn Ngữ văn và sử dụng thông tin số</div>
+      <div class="intro-note">
+        Phiếu không tính điểm. Em hãy điền đầy đủ thông tin họ tên, lớp và trả lời theo trải nghiệm thực tế, không cần chọn mức cao hơn ở thời điểm hiện nay. Mỗi em chỉ hoàn thành một phiếu.
+      </div>
+    </div>
+
+    <form id="surveyForm" novalidate>
+      <!-- Thông tin học sinh -->
+      <div class="student-info">
+        <div class="form-group">
+          <label for="hoTen">Họ và tên học sinh <span class="required">*</span></label>
+          <input type="text" id="hoTen" name="hoTen" placeholder="Ví dụ: Nguyễn Văn An" required />
+        </div>
+        <div class="form-group">
+          <label for="lop">Lớp <span class="required">*</span></label>
+          <input type="text" id="lop" name="lop" placeholder="Ví dụ: 10A1" required />
+        </div>
+      </div>
+
+      <!-- Câu hỏi sàng lọc -->
+      <div class="gate-box">
+        <div class="gate-title">Em đã sử dụng tập hướng dẫn tự học Ngữ văn 10 chưa? <span class="required">*</span></div>
+        <div class="radio-inline-group">
+          <label><input type="radio" name="mucDoSuDung" value="Thường xuyên" required /> Thường xuyên</label>
+          <label><input type="radio" name="mucDoSuDung" value="Một vài lần" /> Một vài lần</label>
+          <label><input type="radio" name="mucDoSuDung" value="Chưa từng sử dụng" /> Chưa từng sử dụng</label>
+        </div>
+        <div class="gate-hint">
+          Nếu chưa từng sử dụng, em dừng tại đây và bấm "Gửi phiếu khảo sát". Nếu đã sử dụng, em tiếp tục phần A, B, C; phần D không bắt buộc.
+        </div>
+      </div>
+
+      <!-- Nội dung chính A, B, C, D -->
+      <div id="mainSections">
+        <!-- PHẦN A -->
+        <div class="section">
+          <div class="section-title">A. TỰ ĐÁNH GIÁ KHẢ NĂNG TRƯỚC VÀ SAU KHI ÁP DỤNG</div>
+          <div class="section-desc">
+            <strong>Trước:</strong> nhớ lại khả năng của em trước khi dùng tập hướng dẫn. <strong>Hiện nay:</strong> đánh giá khả năng của em ở thời điểm khảo sát. Mỗi dòng chọn một mức cho mỗi thời điểm.
+          </div>
+          <div class="scale-legend">
+            <strong>Quy ước mức độ:</strong> 1 = Chưa làm được; 2 = Làm được khi có hướng dẫn từng bước; 3 = Làm được khi có gợi ý; 4 = Tự làm được; K = Không nhớ rõ/không đủ trải nghiệm để đánh giá.
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th rowspan="2" style="width: 48px;">Mã</th>
+                  <th rowspan="2" class="content-col">Nội dung tự đánh giá</th>
+                  <th colspan="5">Trước áp dụng (hồi tưởng)</th>
+                  <th colspan="5">Hiện nay</th>
+                </tr>
+                <tr>
+                  <th>1</th><th>2</th><th>3</th><th>4</th><th>K</th>
+                  <th>1</th><th>2</th><th>3</th><th>4</th><th>K</th>
+                </tr>
+              </thead>
+              <tbody id="tableABody"></tbody>
+            </table>
+          </div>
+          <div class="footnote">
+            Lưu ý: Nếu không nhớ khả năng trước đây hoặc chưa từng thực hiện một thao tác, em có thể chọn K; không cần đoán.
+          </div>
+        </div>
+
+        <!-- PHẦN B -->
+        <div class="section">
+          <div class="section-title">B. NHỮNG KHÓ KHĂN KHI TỰ HỌC MÔN NGỮ VĂN</div>
+          <div class="section-desc">
+            Đánh dấu <strong>tối đa 3 khó khăn</strong> ở mỗi thời điểm. Nếu chọn “Không có khó khăn đáng kể” (B7) hoặc “Không nhớ rõ/không đủ trải nghiệm” (B8), chỉ chọn phương án đó ở cột tương ứng.
+          </div>
+          <div class="table-wrap">
+            <table style="min-width: 560px;">
+              <thead>
+                <tr>
+                  <th style="width: 48px;">Mã</th>
+                  <th class="content-col">Khó khăn</th>
+                  <th style="width: 130px;">Trước (hồi tưởng)</th>
+                  <th style="width: 130px;">Hiện nay</th>
+                </tr>
+              </thead>
+              <tbody id="tableBBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PHẦN C -->
+        <div class="section">
+          <div class="section-title">C. Ý KIẾN VỀ TẬP HƯỚNG DẪN TỰ HỌC</div>
+          <div class="scale-legend">
+            Mỗi dòng chọn một mức: <strong>1</strong> = Hoàn toàn không đồng ý; <strong>2</strong> = Không đồng ý; <strong>3</strong> = Đồng ý; <strong>4</strong> = Hoàn toàn đồng ý; <strong>K</strong> = Chưa sử dụng nội dung này/không đủ cơ sở đánh giá.
+          </div>
+          <div class="table-wrap">
+            <table style="min-width: 600px;">
+              <thead>
+                <tr>
+                  <th style="width: 48px;">Mã</th>
+                  <th class="content-col">Nội dung đánh giá</th>
+                  <th style="width: 46px;">1</th>
+                  <th style="width: 46px;">2</th>
+                  <th style="width: 46px;">3</th>
+                  <th style="width: 46px;">4</th>
+                  <th style="width: 46px;">K</th>
+                </tr>
+              </thead>
+              <tbody id="tableCBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PHẦN D -->
+        <div class="section">
+          <div class="section-title">D. Ý KIẾN BỔ SUNG (không bắt buộc)</div>
+          <div class="question-block">
+            <label for="d1">D1. Nội dung hoặc FORM nào trong tập hướng dẫn giúp em nhiều nhất? Vì sao?</label>
+            <textarea id="d1" name="d1" rows="3" placeholder="Nhập ý kiến của em..."></textarea>
+          </div>
+          <div class="question-block">
+            <label for="d2">D2. Em muốn thầy/cô điều chỉnh, bổ sung điều gì để việc tự học thuận lợi hơn?</label>
+            <textarea id="d2" name="d2" rows="3" placeholder="Nhập đề xuất của em..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div id="errorBox" class="error-banner hidden"></div>
+
+      <div class="actions">
+        <button type="submit" class="btn-submit">Gửi phiếu khảo sát</button>
+        <button type="button" class="btn-export" id="exportCsvBtn">Tải dữ liệu CSV (dành cho GV)</button>
+        <button type="reset" class="btn-reset" id="resetBtn">Làm lại</button>
+      </div>
+    </form>
+
+    <div id="resultBox" class="result-box hidden">
+      <h3 style="margin-top: 0;">Cảm ơn em đã chia sẻ ý kiến!</h3>
+      <p id="resultSummary"></p>
+    </div>
+  </div>
+
+  <script>
+    const sectionAData = [
+      { group: "I. Năng lực tự học" },
+      { code: "A1", text: "Em tự xác định được yêu cầu của nhiệm vụ chuẩn bị bài." },
+      { code: "A2", text: "Em biết lựa chọn cách thực hiện nhiệm vụ tự học." },
+      { code: "A3", text: "Em tự hoàn thành nhiệm vụ bằng lời của mình, không chép bài mẫu." },
+      { code: "A4", text: "Em tự kiểm tra và sửa những điểm chưa đạt trong bài làm." },
+      { group: "II. Thao tác tư duy" },
+      { code: "A5", text: "Em tìm được chi tiết, dẫn chứng phù hợp từ văn bản." },
+      { code: "A6", text: "Em biết sắp xếp các ý theo trình tự phù hợp với yêu cầu." },
+      { code: "A7", text: "Em giải thích, phân tích được ý nghĩa hoặc tác dụng của dẫn chứng." },
+      { code: "A8", text: "Em vận dụng được cách làm đã học vào văn bản hoặc nhiệm vụ mới." },
+      { group: "III. Kiểm chứng thông tin số" },
+      { code: "A9", text: "Em xác định được tác giả hoặc đơn vị công bố thông tin tìm được." },
+      { code: "A10", text: "Em biết đối chiếu thông tin số với SGK, văn bản gốc hoặc nguồn đáng tin cậy." },
+      { code: "A11", text: "Em giải thích được lí do sử dụng hoặc loại bỏ thông tin sau khi kiểm chứng." },
+      { code: "A12", text: "Em ghi được nguồn của thông tin số đã sử dụng trong bài làm." }
+    ];
+
+    const sectionBData = [
+      { code: "B1", text: "Chưa biết bắt đầu từ đâu khi chuẩn bị bài." },
+      { code: "B2", text: "Khó tìm căn cứ, dẫn chứng phù hợp." },
+      { code: "B3", text: "Khó phân tích, lí giải hoặc sắp xếp ý." },
+      { code: "B4", text: "Khó tự diễn đạt; thường cần dựa vào bài mẫu hoặc câu trả lời có sẵn." },
+      { code: "B5", text: "Chưa biết kiểm tra độ tin cậy của thông tin trên mạng." },
+      { code: "B6", text: "Khó tự phát hiện và chỉnh sửa lỗi trong bài làm." },
+      { code: "B7", text: "Không có khó khăn đáng kể.", exclusive: true },
+      { code: "B8", text: "Không nhớ rõ/không đủ trải nghiệm.", exclusive: true }
+    ];
+
+    const sectionCData = [
+      { code: "C1", text: "Các FORM, khung trả lời giúp em biết cách bắt đầu làm bài." },
+      { code: "C2", text: "Bản đồ đọc và câu hỏi theo thể loại giúp em biết cần chú ý điều gì khi đọc." },
+      { code: "C3", text: "Hoạt động giải mã bài mẫu giúp em học cách viết và vận dụng vào đề mới." },
+      { code: "C4", text: "Hướng dẫn kiểm chứng nguồn số giúp em lựa chọn thông tin phù hợp." },
+      { code: "C5", text: "Hướng dẫn sử dụng AI giúp em biết kiểm tra góp ý của AI thay vì chép nguyên câu trả lời." },
+      { code: "C6", text: "Các câu hỏi tự kiểm giúp em phát hiện và sửa những điểm chưa đạt." },
+      { code: "C7", text: "Khối lượng nhiệm vụ trong tập hướng dẫn phù hợp với thời gian tự học của em." }
+    ];
+
+    const levels = ["1", "2", "3", "4", "K"];
+
+    // Render bảng A
+    const tableABody = document.getElementById("tableABody");
+    sectionAData.forEach(item => {
+      if (item.group) {
+        const tr = document.createElement("tr");
+        tr.className = "group-row";
+        tr.innerHTML = `<td colspan="12">${item.group}</td>`;
+        tableABody.appendChild(tr);
+      } else {
+        const tr = document.createElement("tr");
+        let beforeCells = levels.map(lv =>
+          `<td class="before-col"><input type="radio" name="${item.code}_truoc" value="${lv}" aria-label="${item.code} Trước mức ${lv}"></td>`
+        ).join("");
+        let nowCells = levels.map(lv =>
+          `<td class="now-col"><input type="radio" name="${item.code}_hiennay" value="${lv}" aria-label="${item.code} Hiện nay mức ${lv}"></td>`
+        ).join("");
+        tr.innerHTML = `<td class="code-col">${item.code}</td><td class="content-col">${item.text}</td>${beforeCells}${nowCells}`;
+        tableABody.appendChild(tr);
+      }
+    });
+
+    // Render bảng B
+    const tableBBody = document.getElementById("tableBBody");
+    sectionBData.forEach(item => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td class="code-col">${item.code}</td>
+        <td class="content-col">${item.text}</td>
+        <td class="before-col"><input type="checkbox" name="B_truoc" value="${item.code}" data-col="truoc" data-exclusive="${!!item.exclusive}"></td>
+        <td class="now-col"><input type="checkbox" name="B_hiennay" value="${item.code}" data-col="hiennay" data-exclusive="${!!item.exclusive}"></td>
+      `;
+      tableBBody.appendChild(tr);
+    });
+
+    // Render bảng C
+    const tableCBody = document.getElementById("tableCBody");
+    sectionCData.forEach(item => {
+      const tr = document.createElement("tr");
+      let cells = levels.map(lv =>
+        `<td><input type="radio" name="${item.code}" value="${lv}" aria-label="${item.code} mức ${lv}"></td>`
+      ).join("");
+      tr.innerHTML = `<td class="code-col">${item.code}</td><td class="content-col">${item.text}</td>${cells}`;
+      tableCBody.appendChild(tr);
+    });
+
+    // Xử lý câu hỏi sàng lọc
+    const mainSections = document.getElementById("mainSections");
+    document.querySelectorAll('input[name="mucDoSuDung"]').forEach(radio => {
+      radio.addEventListener("change", () => {
+        if (radio.value === "Chưa từng sử dụng" && radio.checked) {
+          mainSections.classList.add("hidden");
+        } else {
+          mainSections.classList.remove("hidden");
+        }
+      });
+    });
+
+    // Ràng buộc phần B: tối đa 3 lựa chọn hoặc chỉ chọn B7/B8
+    function handleSectionBChange(e) {
+      const cb = e.target;
+      if (cb.type !== "checkbox") return;
+      const col = cb.dataset.col;
+      const allInCol = Array.from(document.querySelectorAll(`input[data-col="${col}"]`));
+      const isExclusive = cb.dataset.exclusive === "true";
+
+      if (cb.checked) {
+        if (isExclusive) {
+          allInCol.forEach(other => {
+            if (other !== cb) other.checked = false;
+          });
+        } else {
+          allInCol.forEach(other => {
+            if (other.dataset.exclusive === "true") other.checked = false;
+          });
+          const checkedNonExclusive = allInCol.filter(x => x.checked && x.dataset.exclusive !== "true");
+          if (checkedNonExclusive.length > 3) {
+            cb.checked = false;
+            alert("Ở mỗi thời điểm, em chỉ được chọn tối đa 3 khó khăn.");
+          }
+        }
+      }
+    }
+    tableBBody.addEventListener("change", handleSectionBChange);
+
+    // Thu thập dữ liệu phiếu
+    function collectFormData() {
+      const hoTen = document.getElementById("hoTen").value.trim();
+      const lop = document.getElementById("lop").value.trim();
+      const mucDoEl = document.querySelector('input[name="mucDoSuDung"]:checked');
+      const mucDo = mucDoEl ? mucDoEl.value : "";
+
+      const record = {
+        ThoiGian: new Date().toLocaleString("vi-VN"),
+        HoTen: hoTen,
+        Lop: lop,
+        MucDoSuDung: mucDo
+      };
+
+      if (mucDo !== "Chưa từng sử dụng") {
+        sectionAData.filter(x => x.code).forEach(item => {
+          const t = document.querySelector(`input[name="${item.code}_truoc"]:checked`);
+          const h = document.querySelector(`input[name="${item.code}_hiennay"]:checked`);
+          record[`${item.code}_Truoc`] = t ? t.value : "";
+          record[`${item.code}_HienNay`] = h ? h.value : "";
+        });
+
+        record["B_Truoc"] = Array.from(document.querySelectorAll('input[name="B_truoc"]:checked')).map(x => x.value).join("; ");
+        record["B_HienNay"] = Array.from(document.querySelectorAll('input[name="B_hiennay"]:checked')).map(x => x.value).join("; ");
+
+        sectionCData.forEach(item => {
+          const c = document.querySelector(`input[name="${item.code}"]:checked`);
+          record[item.code] = c ? c.value : "";
+        });
+
+        record["D1"] = document.getElementById("d1").value.trim();
+        record["D2"] = document.getElementById("d2").value.trim();
+      }
+      return record;
+    }
+
+    // Kiểm tra hợp lệ
+    function validateForm() {
+      const errors = [];
+      const hoTen = document.getElementById("hoTen").value.trim();
+      const lop = document.getElementById("lop").value.trim();
+      const mucDoEl = document.querySelector('input[name="mucDoSuDung"]:checked');
+
+      if (!hoTen) errors.push("Vui lòng nhập Họ và tên học sinh.");
+      if (!lop) errors.push("Vui lòng nhập Lớp.");
+      if (!mucDoEl) errors.push("Vui lòng chọn mức độ sử dụng tập hướng dẫn tự học.");
+
+      if (mucDoEl && mucDoEl.value !== "Chưa từng sử dụng") {
+        const missingA = [];
+        sectionAData.filter(x => x.code).forEach(item => {
+          const t = document.querySelector(`input[name="${item.code}_truoc"]:checked`);
+          const h = document.querySelector(`input[name="${item.code}_hiennay"]:checked`);
+          if (!t || !h) missingA.push(item.code);
+        });
+        if (missingA.length > 0) {
+          errors.push(`Phần A còn thiếu lựa chọn (Trước hoặc Hiện nay) ở các mục: ${missingA.join(", ")}.`);
+        }
+
+        const bTruoc = document.querySelectorAll('input[name="B_truoc"]:checked').length;
+        const bHienNay = document.querySelectorAll('input[name="B_hiennay"]:checked').length;
+        if (bTruoc === 0 || bHienNay === 0) {
+          errors.push("Phần B: Em hãy chọn ít nhất 1 phương án cho cả hai cột Trước và Hiện nay.");
+        }
+
+        const missingC = [];
+        sectionCData.forEach(item => {
+          const c = document.querySelector(`input[name="${item.code}"]:checked`);
+          if (!c) missingC.push(item.code);
+        });
+        if (missingC.length > 0) {
+          errors.push(`Phần C còn thiếu đánh giá ở các mục: ${missingC.join(", ")}.`);
+        }
+      }
+
+      return errors;
+    }
+
+    // Lưu tạm vào localStorage và xử lý gửi
+    const STORAGE_KEY = "khao_sat_ngu_van_10_responses";
+    const form = document.getElementById("surveyForm");
+    const errorBox = document.getElementById("errorBox");
+    const resultBox = document.getElementById("resultBox");
+    const resultSummary = document.getElementById("resultSummary");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      errorBox.classList.add("hidden");
+      resultBox.classList.add("hidden");
+
+      const errors = validateForm();
+      if (errors.length > 0) {
+        errorBox.innerHTML = "<strong>Vui lòng hoàn thành các mục còn thiếu:</strong><ul>" +
+          errors.map(err => `<li>${err}</li>`).join("") + "</ul>";
+        errorBox.classList.remove("hidden");
+        errorBox.scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+
+      const data = collectFormData();
+      const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      existing.push(data);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+
+      resultSummary.textContent = `Đã ghi nhận phiếu khảo sát của em ${data.HoTen} (Lớp ${data.Lop}). Tổng số phiếu đã lưu trên trình duyệt này: ${existing.length}.`;
+      resultBox.classList.remove("hidden");
+      resultBox.scrollIntoView({ behavior: "smooth" });
+    });
+
+    // Xuất CSV
+    document.getElementById("exportCsvBtn").addEventListener("click", function() {
+      const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      if (existing.length === 0) {
+        alert("Chưa có phiếu khảo sát nào được lưu trên thiết bị này.");
+        return;
+      }
+
+      const headers = [
+        "ThoiGian", "HoTen", "Lop", "MucDoSuDung",
+        ...sectionAData.filter(x => x.code).flatMap(x => [`${x.code}_Truoc`, `${x.code}_HienNay`]),
+        "B_Truoc", "B_HienNay",
+        ...sectionCData.map(x => x.code),
+        "D1", "D2"
+      ];
+
+      const csvRows = [
+        headers.join(","),
+        ...existing.map(row =>
+          headers.map(h => `"${String(row[h] || "").replace(/"/g, '""')}"`).join(",")
+        )
+      ];
+
+      const blob = new Blob(["\uFEFF" + csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Ket_qua_khao_sat_Ngu_van_10.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      mainSections.classList.remove("hidden");
+      errorBox.classList.add("hidden");
+      resultBox.classList.add("hidden");
+    });
+  </script>
+</body>
+</html>
