@@ -102,7 +102,7 @@
     }
 
     input[type="text"],
-    select,
+    input[type="url"],
     textarea {
       width: 100%;
       padding: 10px 12px;
@@ -114,7 +114,7 @@
     }
 
     input[type="text"]:focus,
-    select:focus,
+    input[type="url"]:focus,
     textarea:focus {
       outline: none;
       border-color: var(--primary);
@@ -276,11 +276,16 @@
     button {
       border: none;
       border-radius: 8px;
-      padding: 12px 24px;
+      padding: 12px 22px;
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
       transition: 0.2s;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     .btn-submit {
@@ -288,7 +293,7 @@
       color: #fff;
     }
 
-    .btn-submit:hover {
+    .btn-submit:hover:not(:disabled) {
       background: #1d4ed8;
     }
 
@@ -308,6 +313,13 @@
 
     .btn-export:hover {
       background: #0d9488;
+    }
+
+    .btn-config {
+      background: #475569;
+      color: #fff;
+      font-size: 13.5px;
+      padding: 9px 16px;
     }
 
     .hidden {
@@ -332,6 +344,27 @@
       border-radius: 8px;
       margin-top: 16px;
       font-size: 14px;
+    }
+
+    .gv-panel {
+      margin-top: 26px;
+      padding: 16px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .gv-panel-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .gv-panel-row input {
+      flex: 1;
+      min-width: 240px;
     }
 
     @media (max-width: 640px) {
@@ -480,7 +513,7 @@
       <div id="errorBox" class="error-banner hidden"></div>
 
       <div class="actions">
-        <button type="submit" class="btn-submit">Gửi phiếu khảo sát</button>
+        <button type="submit" class="btn-submit" id="submitBtn">Gửi phiếu khảo sát</button>
         <button type="button" class="btn-export" id="exportCsvBtn">Tải dữ liệu CSV (dành cho GV)</button>
         <button type="reset" class="btn-reset" id="resetBtn">Làm lại</button>
       </div>
@@ -490,9 +523,35 @@
       <h3 style="margin-top: 0;">Cảm ơn em đã chia sẻ ý kiến!</h3>
       <p id="resultSummary"></p>
     </div>
+
+    <!-- Khu vực dành cho GV cấu hình link Google Sheets -->
+    <div style="text-align: center; margin-top: 22px;">
+      <button type="button" class="btn-config" id="toggleGvPanel">Cài đặt nhận kết quả Google Sheets (Dành cho GV)</button>
+    </div>
+    <div id="gvPanel" class="gv-panel hidden">
+      <strong>Liên kết Google Apps Script Web App (đuôi /exec):</strong>
+      <div style="font-size: 13px; color: var(--muted); margin-top: 4px;">
+        Để kết quả từ mọi học sinh tự động đổ về Google Sheets, cô có thể dán link <code>.../exec</code> vào biến <code>DEFAULT_SCRIPT_URL</code> trong file <code>index.html</code> trên GitHub, hoặc dán thử vào ô dưới đây để kiểm tra ngay trên máy này.
+      </div>
+      <div class="gv-panel-row">
+        <input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+        <button type="button" class="btn-submit" id="saveScriptUrlBtn" style="padding: 9px 18px;">Lưu link</button>
+      </div>
+      <div id="scriptStatus" style="margin-top: 8px; font-weight: 600; color: var(--accent);"></div>
+    </div>
   </div>
 
   <script>
+    // CÔ DÁN LINK GOOGLE APPS SCRIPT (/exec) VÀO GIỮA HAI DẤU NGOẶC KÉP BÊN DƯỚI ĐỂ TỰ ĐỘNG GỬI VỀ GOOGLE SHEETS CHO MỌI HỌC SINH:
+    const DEFAULT_SCRIPT_URL = "";
+
+    const SCRIPT_URL_KEY = "khao_sat_nv10_script_url";
+    const STORAGE_KEY = "khao_sat_ngu_van_10_responses";
+
+    function getScriptUrl() {
+      return DEFAULT_SCRIPT_URL.trim() || (localStorage.getItem(SCRIPT_URL_KEY) || "").trim();
+    }
+
     const sectionAData = [
       { group: "I. Năng lực tự học" },
       { code: "A1", text: "Em tự xác định được yêu cầu của nhiệm vụ chuẩn bị bài." },
@@ -579,7 +638,7 @@
       tableCBody.appendChild(tr);
     });
 
-    // Xử lý câu hỏi sàng lọc
+    // Câu hỏi sàng lọc
     const mainSections = document.getElementById("mainSections");
     document.querySelectorAll('input[name="mucDoSuDung"]').forEach(radio => {
       radio.addEventListener("change", () => {
@@ -591,8 +650,8 @@
       });
     });
 
-    // Ràng buộc phần B: tối đa 3 lựa chọn hoặc chỉ chọn B7/B8
-    function handleSectionBChange(e) {
+    // Ràng buộc phần B
+    tableBBody.addEventListener("change", function(e) {
       const cb = e.target;
       if (cb.type !== "checkbox") return;
       const col = cb.dataset.col;
@@ -615,10 +674,8 @@
           }
         }
       }
-    }
-    tableBBody.addEventListener("change", handleSectionBChange);
+    });
 
-    // Thu thập dữ liệu phiếu
     function collectFormData() {
       const hoTen = document.getElementById("hoTen").value.trim();
       const lop = document.getElementById("lop").value.trim();
@@ -654,7 +711,6 @@
       return record;
     }
 
-    // Kiểm tra hợp lệ
     function validateForm() {
       const errors = [];
       const hoTen = document.getElementById("hoTen").value.trim();
@@ -695,14 +751,13 @@
       return errors;
     }
 
-    // Lưu tạm vào localStorage và xử lý gửi
-    const STORAGE_KEY = "khao_sat_ngu_van_10_responses";
     const form = document.getElementById("surveyForm");
+    const submitBtn = document.getElementById("submitBtn");
     const errorBox = document.getElementById("errorBox");
     const resultBox = document.getElementById("resultBox");
     const resultSummary = document.getElementById("resultSummary");
 
-    form.addEventListener("submit", function(e) {
+    form.addEventListener("submit", async function(e) {
       e.preventDefault();
       errorBox.classList.add("hidden");
       resultBox.classList.add("hidden");
@@ -717,11 +772,34 @@
       }
 
       const data = collectFormData();
+
+      // Lưu dự phòng trên trình duyệt
       const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
       existing.push(data);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
 
-      resultSummary.textContent = `Đã ghi nhận phiếu khảo sát của em ${data.HoTen} (Lớp ${data.Lop}). Tổng số phiếu đã lưu trên trình duyệt này: ${existing.length}.`;
+      const scriptUrl = getScriptUrl();
+      if (scriptUrl) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Đang gửi dữ liệu...";
+        try {
+          await fetch(scriptUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(data)
+          });
+          resultSummary.textContent = `Phiếu khảo sát của em ${data.HoTen} (Lớp ${data.Lop}) đã được gửi thành công về hệ thống của giáo viên!`;
+        } catch (err) {
+          resultSummary.textContent = `Đã lưu phiếu của em ${data.HoTen} (Lớp ${data.Lop}) trên thiết bị. (Lỗi kết nối mạng khi gửi về Google Sheets).`;
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Gửi phiếu khảo sát";
+        }
+      } else {
+        resultSummary.textContent = `Đã ghi nhận phiếu khảo sát của em ${data.HoTen} (Lớp ${data.Lop}) trên thiết bị này (Tổng: ${existing.length} phiếu). Lưu ý: Chưa gắn link Google Sheets nên dữ liệu đang lưu cục bộ.`;
+      }
+
       resultBox.classList.remove("hidden");
       resultBox.scrollIntoView({ behavior: "smooth" });
     });
@@ -762,6 +840,23 @@
       mainSections.classList.remove("hidden");
       errorBox.classList.add("hidden");
       resultBox.classList.add("hidden");
+    });
+
+    // Bảng cài đặt GV
+    const gvPanel = document.getElementById("gvPanel");
+    const scriptUrlInput = document.getElementById("scriptUrlInput");
+    const scriptStatus = document.getElementById("scriptStatus");
+
+    document.getElementById("toggleGvPanel").addEventListener("click", () => {
+      gvPanel.classList.toggle("hidden");
+      scriptUrlInput.value = getScriptUrl();
+      scriptStatus.textContent = getScriptUrl() ? "Trạng thái: Đã có link kết nối Google Sheets." : "Trạng thái: Chưa cấu hình link Google Sheets.";
+    });
+
+    document.getElementById("saveScriptUrlBtn").addEventListener("click", () => {
+      const val = scriptUrlInput.value.trim();
+      localStorage.setItem(SCRIPT_URL_KEY, val);
+      scriptStatus.textContent = val ? "Đã lưu link Google Sheets trên trình duyệt này!" : "Đã xóa link cấu hình.";
     });
   </script>
 </body>
